@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { img } from "framer-motion/client";
 
 const slides = [
   {
@@ -15,6 +16,7 @@ const slides = [
     bgColor: "bg-gradient-to-br from-stone-700 via-stone-600 to-stone-800",
   },
   {
+    img: "/hero2.png",
     headline: "Her Parçada Bir Hikaye",
     subtitle:
       "Mekanlarınıza karakter katan, zamana meydan okuyan metal işçiliği.",
@@ -23,6 +25,7 @@ const slides = [
     bgColor: "bg-gradient-to-br from-amber-900 via-amber-800 to-stone-900",
   },
   {
+    img: "/hero3.png",
     headline: "Sipariş Üzerine Özel Üretim",
     subtitle:
       "Hayalinizdeki tasarımı, ustalarımızın ellerinde gerçeğe dönüştürüyoruz.",
@@ -49,14 +52,14 @@ export default function HeroSlider() {
   }, [next]);
 
   return (
-    <section className="relative w-full h-[80vh] overflow-hidden">
-      <AnimatePresence mode="wait">
+    <section className="relative w-full h-[80vh] overflow-hidden bg-stone-900">
+      <AnimatePresence mode="sync">
         <motion.div
           key={current}
-          initial={{ opacity: 0, scale: 1.05 }}
+          initial={{ opacity: 0, scale: 1.03 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          exit={{ opacity: 0, scale: 1 }}
+          transition={{ duration: 1, ease: "easeInOut" }}
           className={`absolute inset-0 ${slides[current].bgColor}`}
         >
           {/* Background image */}
